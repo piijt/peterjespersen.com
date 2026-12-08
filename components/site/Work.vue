@@ -1,13 +1,10 @@
 <script setup lang="ts">
-// Project index: one card per project. Projects with a showcase section on this page scroll down to it;
-// the rest link out. This is the nav's "Work" target, so the menu doesn't have to list every project.
 interface Project {
   name: string;
   kind: string;
   blurb: string;
   stack: string[];
   color: "cyan" | "mint" | "gold" | "violet" | "pink";
-  /** in-page showcase section id */
   anchor?: string;
   live?: string;
   repo?: string;

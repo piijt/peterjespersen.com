@@ -1,5 +1,13 @@
+packages:
+  - "."
+
 allowBuilds:
   esbuild: true
 
+onlyBuiltDependencies:
+  - esbuild
+
+# needed by Nuxt 3.15.4, also in package.json for pnpm 9
 overrides:
   vite: 6.3.5
+  unstorage: 1.16.0
