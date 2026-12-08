@@ -7,8 +7,14 @@ useSeoMeta({
   description: "Peter Højer Jespersen — fullstack engineer from Denmark. Platform engineering, distributed systems, C++, C#, TypeScript, Vue.",
 });
 
-// Kinematic was acquired by Makin' 3D: the timeline draws the two as one track that merges
-const [makin3d, kinematic, ...earlier] = ROLES;
+// Kinematic was acquired by Makin' 3D: the timeline draws the two as one track that merges.
+// Roles before Makin' 3D in the list (the current job) render above that track, the rest below it.
+const byId = (id: string) => ROLES.find((r) => r.id === id);
+const makin3d = byId("makin3d");
+const kinematic = byId("kinematic");
+const split = ROLES.findIndex((r) => r.id === "makin3d");
+const current = ROLES.slice(0, split);
+const earlier = ROLES.slice(split + 1).filter((r) => r.id !== "kinematic");
 
 // the timeline's glowing line fills as you scroll through it
 const timeline = ref<HTMLElement>();
@@ -64,6 +70,28 @@ const print = () => window.print();
       <h2 id="exp" v-reveal class="v2-h2 h2">Where I've <span class="v2-grad">shipped.</span></h2>
 
       <ol ref="timeline" class="timeline" :style="{ '--fill': fill }">
+        <!-- current job -->
+        <li v-for="r in current" :key="r.id" v-reveal class="role" :class="r.color">
+          <span class="node" aria-hidden="true" />
+          <div class="role-card">
+            <div class="role-head">
+              <div>
+                <h3>
+                  <a v-if="r.url" :href="r.url" target="_blank" rel="noopener">{{ r.company }} <span class="ext">↗</span></a>
+                  <template v-else>{{ r.company }}</template>
+                </h3>
+                <p class="role-title">{{ r.title }}</p>
+              </div>
+              <span class="period">{{ r.period }}</span>
+            </div>
+            <p class="place">{{ r.place }}</p>
+            <p v-if="r.summary" class="summary">{{ r.summary }}</p>
+            <ul v-if="r.bullets.length" class="bullets"><li v-for="b in r.bullets" :key="b">{{ b }}</li></ul>
+            <TechList class="stack" :items="r.stack" />
+            <NuxtLink v-if="r.id === 'trade-raid'" to="/#trade-raid" class="see no-print">See the Trade-Raid showcase →</NuxtLink>
+          </div>
+        </li>
+
         <!-- Makin' 3D, with Kinematic merging into it -->
         <li v-if="makin3d" v-reveal class="role" :class="makin3d.color">
           <span class="node" aria-hidden="true" />
@@ -82,7 +110,7 @@ const print = () => window.print();
               <ul class="bullets">
                 <li v-for="b in makin3d.bullets" :key="b">{{ b }}</li>
               </ul>
-              <div class="stack"><span v-for="s in makin3d.stack" :key="s">{{ s }}</span></div>
+              <TechList class="stack" :items="makin3d.stack" />
             </div>
             <div class="role-aside no-print">
               <SiteBroadcastGrid />
@@ -106,7 +134,7 @@ const print = () => window.print();
             <p class="place">{{ kinematic.place }}</p>
             <p v-if="kinematic.summary" class="summary">{{ kinematic.summary }}</p>
             <ul class="bullets"><li v-for="b in kinematic.bullets" :key="b">{{ b }}</li></ul>
-            <div class="stack"><span v-for="s in kinematic.stack" :key="s">{{ s }}</span></div>
+            <TechList class="stack" :items="kinematic.stack" />
           </div>
         </li>
 
@@ -125,7 +153,7 @@ const print = () => window.print();
             </div>
             <p class="place">{{ r.place }}</p>
             <ul class="bullets"><li v-for="b in r.bullets" :key="b">{{ b }}</li></ul>
-            <div class="stack"><span v-for="s in r.stack" :key="s">{{ s }}</span></div>
+            <TechList class="stack" :items="r.stack" />
             <NuxtLink v-if="r.id === 'trade-raid'" to="/#trade-raid" class="see no-print">See the Trade-Raid showcase →</NuxtLink>
           </div>
         </li>
@@ -139,7 +167,7 @@ const print = () => window.print();
       <div class="skills">
         <div v-for="(g, i) in SKILLS" :key="g.group" v-reveal="i * 70" class="skill-group">
           <h3>{{ g.group }}</h3>
-          <div class="skill-items"><span v-for="s in g.items" :key="s">{{ s }}</span></div>
+          <TechList class="skill-items" :items="g.items" size="lg" />
         </div>
         <div v-reveal="300" class="skill-group ai">
           <h3>AI-augmented engineering</h3>
@@ -223,8 +251,7 @@ const print = () => window.print();
 .bullets { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
 .bullets li { position: relative; padding-left: 20px; color: var(--text-2); line-height: 1.55; }
 .bullets li::before { content: "▸"; position: absolute; left: 0; color: var(--c); }
-.stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.stack span { font-family: var(--font-mono); font-size: 11px; padding: 4px 9px; border-radius: 999px; color: var(--text-2); background: color-mix(in oklab, var(--c) 10%, transparent); border: 1px solid color-mix(in oklab, var(--c) 25%, transparent); }
+.stack { margin-top: 18px; --icon: color-mix(in oklab, var(--c) 70%, var(--text-2)); }
 .see { display: inline-block; margin-top: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--gold); text-decoration: none; }
 .see:hover { text-decoration: underline; }
 .merge { position: relative; margin: -8px 0 14px; height: 44px; }
@@ -235,12 +262,6 @@ const print = () => window.print();
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .skill-group { padding: 22px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); }
 .skill-group h3 { margin: 0 0 14px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); font-weight: 600; }
-.skill-items { display: flex; flex-wrap: wrap; gap: 8px; }
-.skill-items span {
-  padding: 7px 12px; border-radius: 10px; font-size: 14px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
-  transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
-}
-.skill-items span:hover { transform: translateY(-2px); border-color: rgba(68, 188, 227, 0.5); box-shadow: 0 6px 20px rgba(68, 188, 227, 0.18); }
 .ai { grid-column: 1 / -1; position: relative; overflow: hidden; background: linear-gradient(120deg, rgba(139, 92, 246, 0.14), rgba(255, 79, 163, 0.08), rgba(242, 201, 76, 0.08)), var(--surface); border-color: rgba(139, 92, 246, 0.35); }
 .ai h3 { background: var(--grad-hot); -webkit-background-clip: text; background-clip: text; color: transparent; width: max-content; }
 .ai p { margin: 0; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.55; max-width: 70ch; }
@@ -286,7 +307,7 @@ const print = () => window.print();
   .node, .role-card::before { display: none; }
   .block { padding-top: 18px; }
   .h2 { font-size: 20px; margin-bottom: 10px; }
-  .stack span, .skill-items span, .period { color: #333; background: none; border-color: #ccc; }
+  .period { color: #333; background: none; border-color: #ccc; }
   :global(.v2-reveal) { opacity: 1 !important; transform: none !important; }
 
   /* compact enough for ~2 A4 pages */
@@ -308,12 +329,9 @@ const print = () => window.print();
   .summary { margin-top: 6px; font-size: 12px; }
   .bullets { gap: 3px; margin-top: 6px; }
   .bullets li { font-size: 11px; line-height: 1.4; }
-  .stack { margin-top: 6px; gap: 4px; }
-  .stack span { font-size: 9px; padding: 1px 6px; }
+  .stack { margin-top: 6px; }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .skill-group h3 { font-size: 9px; margin-bottom: 6px; }
-  .skill-items { gap: 4px; }
-  .skill-items span { font-size: 10px; padding: 2px 7px; }
   .ai p { font-size: 11px; }
   .edu-block { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
   .edu { gap: 6px; margin-top: 6px; }

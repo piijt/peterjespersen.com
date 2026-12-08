@@ -31,10 +31,22 @@ export const HIGHLIGHTS = [
 
 export const ROLES: Role[] = [
   {
+    id: "sasha",
+    title: "Software Engineer",
+    company: "SASHA",
+    url: "https://sasha.eu",
+    period: "Jan 2027 – Present",
+    place: "Denmark · Full-time",
+    summary: "Engineering on SASHA's image-provenance platform: an invisible signature embedded in every image, and a registry that traces it back to its source.",
+    bullets: [],
+    stack: ["Rust", "TypeScript", "Node.js", "gRPC", "GCP"],
+    color: "pink",
+  },
+  {
     id: "makin3d",
     title: "Software Engineer",
     company: "Makin' 3D",
-    period: "Dec 2023 – Present",
+    period: "Dec 2023 – Dec 2026",
     place: "Denmark · Full-time",
     note: "Continuation of the Kinematic role after Makin' 3D's acquisition of Kinematic ApS",
     summary: "Platform engineering and distributed-systems development on a cloud platform.",
@@ -45,7 +57,7 @@ export const ROLES: Role[] = [
       "Refactored and optimised legacy C++ applications, migrating them to C#.",
       "Refactored the custom C++ communication protocols underpinning the end-to-end Android application.",
     ],
-    stack: ["C++", "C#", "Docker", "Distributed systems", "Android OTA", "Platform engineering"],
+    stack: ["C++", "C#", "Docker", "gRPC", "Android OTA"],
     color: "cyan",
   },
   {
@@ -70,7 +82,7 @@ export const ROLES: Role[] = [
       "Led a backend refactor from a legacy PHP/PostgreSQL system to a Node.js/MongoDB stack.",
       "Built a real-time Steam trading service (WebSocket) and a pricing-optimisation algorithm from third-party and historical transaction data; added Stripe/OAuth e-commerce and CI/CD-integrated testing (Chai.js) on AWS EC2.",
     ],
-    stack: ["Node.js", "MongoDB", "WebSocket", "Stripe", "AWS EC2", "Vue"],
+    stack: ["Node.js", "MongoDB", "Stripe", "AWS", "Vue"],
     color: "gold",
   },
   {

@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
 
       <!-- intro -->
       <div class="intro" :class="{ gone: phase !== 'intro' }">
-        <p class="v2-eyebrow">Software developer · Denmark</p>
+        <p class="v2-eyebrow">Software engineer at SASHA · Denmark</p>
         <h1 class="title">
           <span class="line">Peter</span>
           <span class="line v2-grad">Jespersen</span>

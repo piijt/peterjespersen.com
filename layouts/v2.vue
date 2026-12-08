@@ -20,9 +20,8 @@ function go(href: string, e: MouseEvent) {
 
 const links = [
   { href: "/#commits", label: "Commits" },
-  { href: "/#trade-raid", label: "Trade-Raid" },
-  { href: "/#flow", label: "flow" },
-  { href: "/#snapshot", label: "Snapshot" },
+  { href: "/#work", label: "Work" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 // cursor glow follows the pointer with a little lag (fine pointers only)
@@ -84,7 +83,6 @@ onBeforeUnmount(() => {
 .nav-cta { color: var(--bg); background: var(--grad-brand); font-weight: 600; }
 @media (max-width: 520px) {
   .nav-link { padding: 8px 9px; }
-  .nav > .nav-link:nth-child(2) { display: none; } /* "Commits" (after the brand) sits right under the hero anyway */
   .brand { padding: 7px 8px; }
 }
 .nav-cta:hover { color: var(--bg); background: var(--grad-brand); filter: brightness(1.1); }
